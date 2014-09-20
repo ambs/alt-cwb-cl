@@ -61,3 +61,4 @@ t/01_vss.t
 t/02_utility_functions.t
 t/10_errors_strict.t
 t/11_errors_lax.t
+lib/Alt/CWB/CL/ambs.pm

@@ -8,6 +8,7 @@ use warnings;
 
 use ExtUtils::MakeMaker;
 use Getopt::Long;
+use Config;
 use File::Spec;
 
 our $config_util = "cwb-config";  # path to cwb-config utility (if not in search path)
@@ -64,17 +65,24 @@ print "Checking for CL library ... ";
 }
 print "ok\n";
 
-my $CFLAGS = `'$config_util' -I`;
-chomp $CFLAGS;
-my $LDFLAGS = `'$config_util' -L`;
-chomp $LDFLAGS;
+chomp(my $CFLAGS  = `'$config_util' -I`);
+chomp(my $LDFLAGS = `'$config_util' -L`);
 
 WriteMakefile(
-  NAME          => 'Alt::CWB::CL::ambs',
-  VERSION_FROM  => 'lib/Alt/CWB/CL/ambs.pm', # finds $VERSION
-  PREREQ_PM     => {}, # e.g., Module::Name => 1.1
+  NAME          => 'CWB::CL',
+  DISTNAME      => 'Alt-CWB-CL-ambs',
+  VERSION_FROM  => 'lib/Alt/CWB/CL/ambs.pm',
+  PREREQ_PM     => {},
   TYPEMAPS      => ["CL.typemap"],
+  XS            => { 'CL.xs' => 'CL.c' },
+  OBJECT        => "CL".$Config{obj_ext},
   INC           => $CFLAGS,
   LIBS          => $LDFLAGS,
   DEFINE        => "",
+  META_MERGE    => {
+                    "meta-spec" => { version => 2 },
+                    "no_index"  => {
+                                    directory => [ 'lib/CWB/'   ],
+                                   },
+                   },
 );
