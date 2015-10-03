@@ -72,6 +72,7 @@ WriteMakefile(
   NAME          => 'CWB::CL',
   DISTNAME      => 'Alt-CWB-CL-ambs',
   VERSION_FROM  => 'lib/Alt/CWB/CL/ambs.pm',
+  XS_VERSION    => '2.2.102',
   PREREQ_PM     => {},
   TYPEMAPS      => ["CL.typemap"],
   XS            => { 'CL.xs' => 'CL.c' },
